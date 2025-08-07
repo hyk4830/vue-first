@@ -1,0 +1,52 @@
+import {defineStore} from 'pinia'
+
+export const loginUserStore=defineStore('currentUser',{
+    state:():IUser=>{
+        return{
+                ID:'',
+                account:'',
+                accountName:'',
+                level:'',
+                levelName:'',
+                photo:'',
+                createTime:'',
+                token:''
+        }
+    },
+    getters:{
+        currentUser:(state):IUser=>{ 
+            return {
+                ID:state.ID,
+                account:state.account,
+                accountName:state.accountName,
+                level:state.level,
+                levelName:state.levelName,
+                photo:state.photo,
+                createTime:state.photo,
+                token:state.token
+            }
+        }
+    },
+    actions:{
+        clear(){
+            this.ID='';
+            this.account='';
+            this.accountName='';
+            this.level='';
+            this.levelName='';
+            this.photo='';
+            this.createTime='';
+            this.token='';
+        },
+        updateUser(newUser:IUser){
+            this.ID=newUser.ID;
+            this.account=newUser.account;
+            this.accountName=newUser.accountName;
+            this.level=newUser.level;
+            this.levelName=newUser.levelName;
+            this.photo=newUser.photo;
+            this.createTime=newUser.createTime;
+            this.token=newUser.token;
+        }
+    }
+})
